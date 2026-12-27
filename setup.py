@@ -31,6 +31,7 @@ setup(
 	],
 
 	install_requires = [
+				'setuptools',
 				'GitPython',
 				'cryptography',
 				'pyroute2.nftables',

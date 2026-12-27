@@ -40,7 +40,7 @@ class VMBuilder:
 
         ## Source/ Configuration paths
         self.source_conf_dir = f"{AppConfig.mos_path}/constellations/{self.constellation}"
-        self.source_conf_common_dir = f"{self.source_conf_dir}/common/includes.chroot"
+        self.source_conf_rootfs_common_dir = f"{self.source_conf_dir}/common/includes.chroot"
 
     def rootfs_image_build(self, vm_name: str):
         vm = self.config.virtual_machines[vm_name]
@@ -50,6 +50,7 @@ class VMBuilder:
 
 
         ## Chroot/ rootfs paths
+        self.cons_dir = f"{AppConfig.mos_path}/constellations/{self.constellation}/"
         self.conf_dir = f"{AppConfig.mos_path}/constellations/{self.constellation}/{vm_name}/"
         self.chroot_dir = f"{AppConfig.mos_path}/data/build/bootstrap/{self.constellation}/{vm_name}/"
         self.chroot_hooks_dir = f"{self.chroot_dir}/tmp/src/hooks"
@@ -59,7 +60,7 @@ class VMBuilder:
         self.rootfs_tar = f"{AppConfig.mos_path}/data/build/bootstrap/{self.constellation}/{vm_name}.tar"
         self.dest_image_path = f"{AppConfig.mos_disk_dir}/{self.constellation}-{vm_name}.qcow2"
 
-        if os.path.exists(self.conf_dir):
+        if os.path.exists(self.cons_dir):
             logger.debug(f"Hooks for {vm_name} found, building")
         else:
             logger.debug(f"Hooks for {vm_name} not found, skipping build")
@@ -128,7 +129,7 @@ class VMBuilder:
 
             ## Perform rootfs operations
             try:
-                self._copy_directory_to_guest_tar(g, f"{self.source_conf_common_dir}", "/")
+                self._copy_directory_to_guest_tar(g, f"{self.source_conf_rootfs_common_dir}", "/")
                 logger.info(f"Copying common rootfs contents: {vm_name}")
             except:
                 logging.debug('No common rootfs for: %s', vm_name)

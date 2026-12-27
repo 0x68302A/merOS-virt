@@ -17,6 +17,7 @@ case "$OS" in
 			rsync flex bison bc libelf-dev \
 			python3 python3-venv python3-pip python3-guestfs \
 			guestfs-tools \
+			debootstrap \
 			rustc libssl-dev net-tools \
 			qemu-kvm &&
 		mkdir -p /var/lib/libvirt/dnsmasq/
@@ -29,6 +30,7 @@ case "$OS" in
 			rsync \
 			python3 py3-pip \
 			libguestfs-dev guestfs-tools \
+			python3-distlib \
 			open-vm-tools &&
         mkdir -p usr/lib/guestfs
         ;;
